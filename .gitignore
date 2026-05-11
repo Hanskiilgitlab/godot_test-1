@@ -1,0 +1,23 @@
+# Godot 4+ generated files
+.godot/
+.import/
+/android/
+
+# C# build output
+bin/
+obj/
+.mono/
+
+# Local editor and IDE state
+.vs/
+.vscode/
+*.csproj.user
+*.suo
+*.user
+
+# Temporary and OS files
+*.tmp
+*.temp
+*.log
+Thumbs.db
+.DS_Store
