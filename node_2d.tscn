@@ -1,11 +1,147 @@
-[gd_scene load_steps=3 format=3 uid="uid://b8usd1neajsv8"]
+[gd_scene load_steps=5 format=3 uid="uid://b8usd1neajsv8"]
 
 [ext_resource type="Script" uid="uid://cwoip5wkr6osf" path="res://Node2d.cs" id="1_wtcfe"]
 [ext_resource type="Texture2D" uid="uid://0ii0g4nqe5qr" path="res://icon.svg" id="2_icon"]
+[ext_resource type="Texture2D" uid="uid://cp10ug6lrtql2" path="res://return_to_title.svg" id="3_return"]
+[ext_resource type="Script" uid="uid://dye4j4slqewsc" path="res://GoalTimerView.cs" id="4_timer"]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_wtcfe")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(64, 64)
+position = Vector2(200, 200)
 texture = ExtResource("2_icon")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="TopDangerFrame" type="ColorRect" parent="Hud"]
+anchor_right = 1.0
+offset_bottom = 5.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="BottomDangerFrame" type="ColorRect" parent="Hud"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -5.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="LeftDangerFrame" type="ColorRect" parent="Hud"]
+anchor_bottom = 1.0
+offset_right = 5.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="RightDangerFrame" type="ColorRect" parent="Hud"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0, 0, 1)
+
+[node name="GoalFrame" type="Control" parent="Hud"]
+mouse_filter = 2
+
+[node name="Top" type="ColorRect" parent="Hud/GoalFrame"]
+mouse_filter = 2
+color = Color(0, 0.85, 0.2, 1)
+
+[node name="Bottom" type="ColorRect" parent="Hud/GoalFrame"]
+mouse_filter = 2
+color = Color(0, 0.85, 0.2, 1)
+
+[node name="Left" type="ColorRect" parent="Hud/GoalFrame"]
+mouse_filter = 2
+color = Color(0, 0.85, 0.2, 1)
+
+[node name="Right" type="ColorRect" parent="Hud/GoalFrame"]
+mouse_filter = 2
+color = Color(0, 0.85, 0.2, 1)
+
+[node name="GoalTimer" type="Control" parent="Hud/GoalFrame"]
+visible = false
+custom_minimum_size = Vector2(44, 44)
+mouse_filter = 2
+script = ExtResource("4_timer")
+
+[node name="TimeLabel" type="Label" parent="Hud/GoalFrame/GoalTimer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackToTitleButton" type="Button" parent="Hud"]
+custom_minimum_size = Vector2(48, 48)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 64.0
+grow_horizontal = 0
+tooltip_text = "Back to title"
+focus_mode = 0
+icon = ExtResource("3_return")
+expand_icon = true
+
+[node name="WinOverlay" type="ColorRect" parent="Hud"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="DialogPanel" type="ColorRect" parent="Hud/WinOverlay"]
+custom_minimum_size = Vector2(320, 180)
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -90.0
+offset_right = 160.0
+offset_bottom = 90.0
+color = Color(1, 1, 1, 1)
+
+[node name="DialogContent" type="VBoxContainer" parent="Hud/WinOverlay/DialogPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Hud/WinOverlay/DialogPanel/DialogContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "恭喜過關"
+horizontal_alignment = 1
+
+[node name="BackToTitleButton" type="Button" parent="Hud/WinOverlay/DialogPanel/DialogContent"]
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Back To Title"
